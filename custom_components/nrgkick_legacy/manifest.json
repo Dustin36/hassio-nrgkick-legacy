@@ -13,6 +13,6 @@
   "requirements": [
     "paho-mqtt==2.1.0"
   ],
-  "version": "1.3.3",
+  "version": "1.3.4",
   "issue_tracker": "https://github.com/Dustin36/hassio-nrgkick-legacy/issues"
 }
