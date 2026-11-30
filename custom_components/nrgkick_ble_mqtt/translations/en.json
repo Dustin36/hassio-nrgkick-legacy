@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NRGkick Legacy",
+        "description": "Leave the PIN empty for read-only monitoring. Leave the MQTT host blank to use the broker configured in Home Assistant. Home Assistant automatically selects a Bluetooth adapter or proxy.",
+        "data": {
+          "wallbox_mac": "Wallbox MAC address",
+          "wallbox_pin": "Wallbox PIN",
+          "mqtt_host": "MQTT broker host",
+          "mqtt_port": "MQTT broker port",
+          "mqtt_username": "MQTT username",
+          "mqtt_password": "MQTT password",
+          "topic_prefix": "MQTT topic prefix",
+          "poll_interval": "Polling interval (seconds)"
+        }
+      },
+      "reconfigure": {
+        "title": "NRGkick Legacy",
+        "description": "Leave the PIN empty for read-only monitoring. Leave the MQTT host blank to use the broker configured in Home Assistant. Home Assistant automatically selects a Bluetooth adapter or proxy.",
+        "data": {
+          "wallbox_mac": "Wallbox MAC address",
+          "wallbox_pin": "Wallbox PIN",
+          "mqtt_host": "MQTT broker host",
+          "mqtt_port": "MQTT broker port",
+          "mqtt_username": "MQTT username",
+          "mqtt_password": "MQTT password",
+          "topic_prefix": "MQTT topic prefix",
+          "poll_interval": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_settings": "Check the MAC, PIN, MQTT settings and polling interval."
+    }
+  }
+}

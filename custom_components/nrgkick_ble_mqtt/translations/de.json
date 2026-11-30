@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NRGkick Legacy",
+        "description": "Ohne PIN werden nur Messwerte gelesen. Lass den MQTT-Host leer, um den in Home Assistant eingerichteten Broker zu verwenden. Home Assistant wählt automatisch einen Bluetooth-Adapter oder Proxy.",
+        "data": {
+          "wallbox_mac": "MAC-Adresse der Wallbox",
+          "wallbox_pin": "Wallbox-PIN",
+          "mqtt_host": "MQTT-Broker",
+          "mqtt_port": "MQTT-Port",
+          "mqtt_username": "MQTT-Benutzername",
+          "mqtt_password": "MQTT-Passwort",
+          "topic_prefix": "MQTT-Topic-Präfix",
+          "poll_interval": "Abfrageintervall (Sekunden)"
+        }
+      },
+      "reconfigure": {
+        "title": "NRGkick Legacy",
+        "description": "Ohne PIN werden nur Messwerte gelesen. Lass den MQTT-Host leer, um den in Home Assistant eingerichteten Broker zu verwenden. Home Assistant wählt automatisch einen Bluetooth-Adapter oder Proxy.",
+        "data": {
+          "wallbox_mac": "MAC-Adresse der Wallbox",
+          "wallbox_pin": "Wallbox-PIN",
+          "mqtt_host": "MQTT-Broker",
+          "mqtt_port": "MQTT-Port",
+          "mqtt_username": "MQTT-Benutzername",
+          "mqtt_password": "MQTT-Passwort",
+          "topic_prefix": "MQTT-Topic-Präfix",
+          "poll_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "invalid_settings": "Prüfe MAC-Adresse, PIN, MQTT-Einstellungen und Abfrageintervall."
+    }
+  }
+}
