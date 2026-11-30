@@ -13,6 +13,12 @@
           "mqtt_password": "MQTT password",
           "topic_prefix": "MQTT topic prefix",
           "poll_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "mqtt_host": "Leave blank to use the MQTT broker configured in Home Assistant.",
+          "mqtt_port": "Keep the default for automatic MQTT setup.",
+          "mqtt_username": "Leave blank for automatic MQTT setup.",
+          "mqtt_password": "Leave blank for automatic MQTT setup."
         }
       },
       "reconfigure": {
@@ -27,6 +33,12 @@
           "mqtt_password": "MQTT password",
           "topic_prefix": "MQTT topic prefix",
           "poll_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "mqtt_host": "Leave blank to use the MQTT broker configured in Home Assistant.",
+          "mqtt_port": "Keep the default for automatic MQTT setup.",
+          "mqtt_username": "Leave blank for automatic MQTT setup.",
+          "mqtt_password": "Leave blank for automatic MQTT setup."
         }
       }
     },
