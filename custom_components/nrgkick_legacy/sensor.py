@@ -1,6 +1,9 @@
 """Native NRGkick measurement and status sensors."""
 
-from homeassistant.components.sensor import SensorEntity
+from datetime import datetime
+
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.core import callback
 from homeassistant.helpers.entity import EntityCategory
 
 from .entity import NRGkickEntity
@@ -23,7 +26,9 @@ async def async_setup_entry(hass, entry, async_add_entities):
         {"key": "connection"},
         {"key": "control_status"},
     ))
-    async_add_entities(NRGkickSensor(entry, item) for item in definitions)
+    entities = [NRGkickSensor(entry, item) for item in definitions]
+    entities.append(NRGkickBluetoothUptime(entry, "bluetooth_uptime"))
+    async_add_entities(entities)
 
 
 class NRGkickSensor(NRGkickEntity, SensorEntity):
@@ -42,3 +47,21 @@ class NRGkickSensor(NRGkickEntity, SensorEntity):
         if value is None or self.key in {"connection", "control_status"}:
             return value
         return float(value) if "." in value else int(value)
+
+
+class NRGkickBluetoothUptime(NRGkickEntity, SensorEntity):
+    _attr_device_class = SensorDeviceClass.UPTIME
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    @property
+    def available(self) -> bool:
+        return self.runtime.bluetooth_connected_since is not None
+
+    @property
+    def native_value(self) -> datetime | None:
+        return self.runtime.bluetooth_connected_since
+
+    @callback
+    def _update(self, key: str) -> None:
+        if key == "state/connection":
+            self.async_write_ha_state()

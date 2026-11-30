@@ -48,6 +48,9 @@
   },
   "entity": {
     "sensor": {
+      "bluetooth_uptime": {
+        "name": "Bluetooth-Verbindungsdauer"
+      },
       "connection": {
         "name": "Bluetooth-Verbindung"
       },

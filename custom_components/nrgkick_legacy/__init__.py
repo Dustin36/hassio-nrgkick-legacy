@@ -2,6 +2,7 @@
 
 import asyncio
 from dataclasses import dataclass
+from datetime import datetime
 
 from bleak.backends.device import BLEDevice
 
@@ -11,6 +12,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.util.dt import utcnow
 
 from .bridge import MQTTBridge, NRGkickBridge, Settings
 
@@ -24,6 +26,7 @@ class Runtime:
     bridge: NRGkickBridge
     signal: str
     values: dict[str, str]
+    bluetooth_connected_since: datetime | None = None
     task: asyncio.Task[None] | None = None
 
 
@@ -87,6 +90,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: NRGkickConfigEntry) -> b
         if key in {"availability", "control_availability"} or key.startswith("state/"):
             if runtime.values.get(key) != payload:
                 runtime.values[key] = payload
+                if key == "state/connection":
+                    runtime.bluetooth_connected_since = utcnow() if payload == "Verbunden" else None
                 async_dispatcher_send(hass, runtime.signal, key)
 
     mqtt.on_state = update_native_state
