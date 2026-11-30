@@ -13,6 +13,12 @@
           "mqtt_password": "MQTT-Passwort",
           "topic_prefix": "MQTT-Topic-Präfix",
           "poll_interval": "Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "mqtt_host": "Leer lassen, um den in Home Assistant eingerichteten MQTT-Broker zu verwenden.",
+          "mqtt_port": "Für die automatische MQTT-Einrichtung den Standardwert beibehalten.",
+          "mqtt_username": "Für die automatische MQTT-Einrichtung leer lassen.",
+          "mqtt_password": "Für die automatische MQTT-Einrichtung leer lassen."
         }
       },
       "reconfigure": {
@@ -27,6 +33,12 @@
           "mqtt_password": "MQTT-Passwort",
           "topic_prefix": "MQTT-Topic-Präfix",
           "poll_interval": "Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "mqtt_host": "Leer lassen, um den in Home Assistant eingerichteten MQTT-Broker zu verwenden.",
+          "mqtt_port": "Für die automatische MQTT-Einrichtung den Standardwert beibehalten.",
+          "mqtt_username": "Für die automatische MQTT-Einrichtung leer lassen.",
+          "mqtt_password": "Für die automatische MQTT-Einrichtung leer lassen."
         }
       }
     },
