@@ -33,5 +33,90 @@
     "error": {
       "invalid_settings": "Prüfe MAC-Adresse, PIN, MQTT-Einstellungen und Abfrageintervall."
     }
+  },
+  "entity": {
+    "sensor": {
+      "connection": {
+        "name": "Bluetooth-Verbindung"
+      },
+      "control_status": {
+        "name": "Steuerungsstatus"
+      },
+      "cp_signal": {
+        "name": "CP Signal Rohwert"
+      },
+      "current_l1": {
+        "name": "Strom L1"
+      },
+      "current_l2": {
+        "name": "Strom L2"
+      },
+      "current_l3": {
+        "name": "Strom L3"
+      },
+      "current_setpoint": {
+        "name": "Ladestrom Sollwert"
+      },
+      "current_total": {
+        "name": "Strom gesamt"
+      },
+      "error_code": {
+        "name": "Fehlercode"
+      },
+      "frequency": {
+        "name": "Frequenz"
+      },
+      "maximum_current": {
+        "name": "Maximaler Ladestrom"
+      },
+      "power": {
+        "name": "Leistung gesamt"
+      },
+      "power_l1": {
+        "name": "Leistung L1"
+      },
+      "power_l2": {
+        "name": "Leistung L2"
+      },
+      "power_l3": {
+        "name": "Leistung L3"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "total_energy": {
+        "name": "Energie gesamt"
+      },
+      "voltage_l1": {
+        "name": "Spannung L1"
+      },
+      "voltage_l2": {
+        "name": "Spannung L2"
+      },
+      "voltage_l3": {
+        "name": "Spannung L3"
+      }
+    },
+    "binary_sensor": {
+      "charging_active": {
+        "name": "Laden aktiv"
+      },
+      "charging_paused": {
+        "name": "Laden pausiert"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Laden starten"
+      },
+      "stop": {
+        "name": "Laden stoppen"
+      }
+    },
+    "number": {
+      "current_setpoint": {
+        "name": "Ladestrom einstellen"
+      }
+    }
   }
 }

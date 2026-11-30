@@ -20,15 +20,15 @@ async def async_setup_entry(hass, entry, async_add_entities):
         item for item in sensor_definitions() if item.get("component", "sensor") == "sensor"
     ]
     definitions.extend((
-        {"key": "connection", "name": "Bluetooth-Verbindung"},
-        {"key": "control_status", "name": "Steuerungsstatus"},
+        {"key": "connection"},
+        {"key": "control_status"},
     ))
     async_add_entities(NRGkickSensor(entry, item) for item in definitions)
 
 
 class NRGkickSensor(NRGkickEntity, SensorEntity):
     def __init__(self, entry, definition):
-        super().__init__(entry, definition["key"], definition["name"])
+        super().__init__(entry, definition["key"])
         self._attr_device_class = definition.get("device_class")
         self._attr_state_class = definition.get("state_class")
         self._attr_native_unit_of_measurement = definition.get("unit_of_measurement")

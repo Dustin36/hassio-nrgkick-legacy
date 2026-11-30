@@ -9,7 +9,7 @@ from .entity import NRGkickControl
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities((NRGkickCurrent(entry, "current_setpoint", "Ladestrom einstellen"),))
+    async_add_entities((NRGkickCurrent(entry, "current_setpoint"),))
 
 
 class NRGkickCurrent(NRGkickControl, NumberEntity):

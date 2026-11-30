@@ -7,8 +7,8 @@ from .entity import NRGkickControl
 
 async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities((
-        NRGkickButton(entry, "start", "Laden starten"),
-        NRGkickButton(entry, "stop", "Laden stoppen"),
+        NRGkickButton(entry, "start"),
+        NRGkickButton(entry, "stop"),
     ))
 
 

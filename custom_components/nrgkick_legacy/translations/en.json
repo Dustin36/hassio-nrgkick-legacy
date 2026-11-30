@@ -33,5 +33,90 @@
     "error": {
       "invalid_settings": "Check the MAC, PIN, MQTT settings and polling interval."
     }
+  },
+  "entity": {
+    "sensor": {
+      "connection": {
+        "name": "Bluetooth connection"
+      },
+      "control_status": {
+        "name": "Control status"
+      },
+      "cp_signal": {
+        "name": "Raw control pilot signal"
+      },
+      "current_l1": {
+        "name": "L1 current"
+      },
+      "current_l2": {
+        "name": "L2 current"
+      },
+      "current_l3": {
+        "name": "L3 current"
+      },
+      "current_setpoint": {
+        "name": "Charging current setpoint"
+      },
+      "current_total": {
+        "name": "Total current"
+      },
+      "error_code": {
+        "name": "Error code"
+      },
+      "frequency": {
+        "name": "Frequency"
+      },
+      "maximum_current": {
+        "name": "Maximum charging current"
+      },
+      "power": {
+        "name": "Total power"
+      },
+      "power_l1": {
+        "name": "L1 power"
+      },
+      "power_l2": {
+        "name": "L2 power"
+      },
+      "power_l3": {
+        "name": "L3 power"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "total_energy": {
+        "name": "Total energy"
+      },
+      "voltage_l1": {
+        "name": "L1 voltage"
+      },
+      "voltage_l2": {
+        "name": "L2 voltage"
+      },
+      "voltage_l3": {
+        "name": "L3 voltage"
+      }
+    },
+    "binary_sensor": {
+      "charging_active": {
+        "name": "Charging active"
+      },
+      "charging_paused": {
+        "name": "Charging paused"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Start charging"
+      },
+      "stop": {
+        "name": "Stop charging"
+      }
+    },
+    "number": {
+      "current_setpoint": {
+        "name": "Set charging current"
+      }
+    }
   }
 }

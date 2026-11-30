@@ -101,22 +101,15 @@ def sensor_definitions() -> list[dict[str, str]]:
     definitions: list[dict[str, str]] = [
         {
             "key": "total_energy",
-            "name": "Energie gesamt",
             "unit_of_measurement": "kWh",
             "device_class": "energy",
             "state_class": "total_increasing",
         },
     ]
-    for key, name in (
-        ("power", "Leistung gesamt"),
-        ("power_l1", "Leistung L1"),
-        ("power_l2", "Leistung L2"),
-        ("power_l3", "Leistung L3"),
-    ):
+    for key in ("power", "power_l1", "power_l2", "power_l3"):
         definitions.append(
             {
                 "key": key,
-                "name": name,
                 "unit_of_measurement": "W",
                 "device_class": "power",
                 "state_class": "measurement",
@@ -126,19 +119,17 @@ def sensor_definitions() -> list[dict[str, str]]:
         [
             {
                 "key": "frequency",
-                "name": "Frequenz",
                 "unit_of_measurement": "Hz",
                 "device_class": "frequency",
                 "state_class": "measurement",
             },
             {
                 "key": "temperature",
-                "name": "Temperatur",
                 "unit_of_measurement": "°C",
                 "device_class": "temperature",
                 "state_class": "measurement",
             },
-            {"key": "cp_signal", "name": "CP Signal Rohwert"},
+            {"key": "cp_signal"},
         ]
     )
     for phase in ("l1", "l2", "l3"):
@@ -146,14 +137,12 @@ def sensor_definitions() -> list[dict[str, str]]:
             [
                 {
                     "key": f"voltage_{phase}",
-                    "name": f"Spannung {phase.upper()}",
                     "unit_of_measurement": "V",
                     "device_class": "voltage",
                     "state_class": "measurement",
                 },
                 {
                     "key": f"current_{phase}",
-                    "name": f"Strom {phase.upper()}",
                     "unit_of_measurement": "A",
                     "device_class": "current",
                     "state_class": "measurement",
@@ -164,38 +153,33 @@ def sensor_definitions() -> list[dict[str, str]]:
         [
             {
                 "key": "current_total",
-                "name": "Strom gesamt",
                 "unit_of_measurement": "A",
                 "device_class": "current",
                 "state_class": "measurement",
             },
             {
                 "key": "current_setpoint",
-                "name": "Ladestrom Sollwert",
                 "unit_of_measurement": "A",
                 "device_class": "current",
                 "state_class": "measurement",
             },
             {
                 "key": "maximum_current",
-                "name": "Maximaler Ladestrom",
                 "unit_of_measurement": "A",
                 "device_class": "current",
                 "state_class": "measurement",
             },
             {
                 "key": "charging_active",
-                "name": "Laden aktiv",
                 "component": "binary_sensor",
                 "device_class": "running",
                 "icon": "mdi:ev-plug-type2",
             },
             {
                 "key": "charging_paused",
-                "name": "Laden pausiert",
                 "component": "binary_sensor",
             },
-            {"key": "error_code", "name": "Fehlercode"},
+            {"key": "error_code"},
         ]
     )
     return definitions

@@ -16,7 +16,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class NRGkickBinarySensor(NRGkickEntity, BinarySensorEntity):
     def __init__(self, entry, definition):
-        super().__init__(entry, definition["key"], definition["name"])
+        super().__init__(entry, definition["key"])
         self._attr_device_class = definition.get("device_class")
         self._attr_icon = definition.get("icon")
 

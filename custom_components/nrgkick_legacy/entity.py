@@ -13,11 +13,11 @@ class NRGkickEntity(Entity):
     _attr_should_poll = False
     _attr_has_entity_name = True
 
-    def __init__(self, entry, key, name):
+    def __init__(self, entry, key):
         self.runtime = entry.runtime_data
         settings = self.runtime.mqtt.settings
         self.key = key
-        self._attr_name = name
+        self._attr_translation_key = key
         self._attr_unique_id = f"{settings.device_id}_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, settings.device_id)},
