@@ -1,0 +1,16 @@
+name: Publish NRGkick Legacy v1.3.3
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v1.3.3.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish v1.3.3
+        run: gh release create v1.3.3 --target 221334be5e8d2a7d5928bb710cfe96379d3abe2e --title "NRGkick Legacy 1.3.3" --notes "Add German hints for automatic MQTT setup when adding or reconfiguring a charger."
