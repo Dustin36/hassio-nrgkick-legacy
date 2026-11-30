@@ -1,0 +1,16 @@
+name: Publish NRGkick Legacy v1.3.1
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v1.3.1.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish v1.3.1
+        run: gh release create v1.3.1 --target 1c3b92664493c3a93f9dc7ac6afeff2e47bc86a1 --title "NRGkick Legacy 1.3.1" --notes "Adds German and English names for all NRGkick entities. Existing entity IDs and MQTT topics stay the same."
