@@ -1,5 +1,5 @@
 {
-  "domain": "nrgkick_ble_mqtt",
+  "domain": "nrgkick_legacy",
   "name": "NRGkick Legacy",
   "codeowners": [
     "@Dustin36"

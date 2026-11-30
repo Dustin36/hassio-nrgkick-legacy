@@ -14,7 +14,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 
 from .bridge import MQTTBridge, NRGkickBridge, Settings
 
-DOMAIN = "nrgkick_ble_mqtt"
+DOMAIN = "nrgkick_legacy"
 PLATFORMS = (Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.NUMBER)
 
 
