@@ -346,13 +346,15 @@ class NRGkickBridge:
             return await client.read_gatt_char(uuid)
         except BleakError as err:
             message = str(err).lower()
-            if "0x0e" not in message or "unlikely error" not in message:
+            proxy_error = getattr(err.__cause__, "error", None)
+            transient_att_error = "0x0e" in message and "unlikely error" in message
+            transient_proxy_error = getattr(proxy_error, "error", None) == 133
+            if not client.is_connected or not (transient_att_error or transient_proxy_error):
                 raise
-            LOGGER.warning(
-                "NRGkick meldet beim BLE-Lesen einen vorübergehenden ATT-Fehler "
-                "(0x0e); erneuter Versuch in 1 Sekunde"
-            )
+            LOGGER.debug("Transient BLE read error; retrying in 1 second: %s", err)
             await asyncio.sleep(1)
+            if not client.is_connected:
+                raise
             return await client.read_gatt_char(uuid)
 
     async def _handle_command(
